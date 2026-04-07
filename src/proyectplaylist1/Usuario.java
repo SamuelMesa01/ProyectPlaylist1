@@ -1,19 +1,27 @@
 package proyectplaylist1;
 
-public class ProyectoPlaylist {
+public class Usuario {
 
-    public static void main(String[] args) {
+    private String nombre;
+    private int edad;
+    private String pais;
+    private Playlist playlist;
 
-        GeneroMusical genero = new GeneroMusical("Reggaeton", "Musica urbana");
+    public Usuario(String nombre, int edad, String pais) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.pais = pais;
+    }
 
-        Artista artista = new Artista("Feid", "Colombia", null, genero);
+    public void crearPlaylist() {
+        this.playlist = new Playlist();
+    }
 
-        Album album = new Album("Feliz Cumpleaños Ferxxo", artista, 2022);
+    public Playlist getPlaylist() {
+        return playlist;
+    }
 
-        Usuario usuario = new Usuario("Samuel", 18, "Colombia");
-
-        usuario.playlist.agregarCancion("Normal", artista, album, 180);
-
-        System.out.println("Canción agregada correctamente");
+    public boolean tienePlaylist() {
+        return playlist != null;
     }
 }

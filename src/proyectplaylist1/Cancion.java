@@ -1,24 +1,23 @@
 package proyectplaylist1;
 
-public class Playlist {
+public class Cancion {
 
-    Cancion cabeza;
+    String nombre;
+    Artista artista;
+    Album album;
+    int duracion;
+    Cancion siguiente;
 
-    public void agregarCancion(String nombre, Artista artista, Album album, int duracion) {
+    public Cancion(String nombre, Artista artista, Album album, int duracion) {
+        this.nombre = nombre;
+        this.artista = artista;
+        this.album = album;
+        this.duracion = duracion;
+        this.siguiente = null;
+    }
 
-        Cancion nueva = new Cancion(nombre, artista, album, duracion);
-
-        if (cabeza == null) {
-            cabeza = nueva;
-        } else {
-
-            Cancion temp = cabeza;
-
-            while (temp.siguiente != null) {
-                temp = temp.siguiente;
-            }
-
-            temp.siguiente = nueva;
-        }
+    @Override
+    public String toString() {
+        return nombre + " - " + artista + " - " + album + " (" + duracion + "s)";
     }
 }
